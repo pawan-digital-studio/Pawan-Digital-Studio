@@ -1,17 +1,37 @@
 # Pawan Digital Studio
 
-A responsive agency website built with React and Vite. It includes the studio landing page, service and project sections, contact form, and three project concept previews.
+A responsive studio website for Pawan Digital Studio, an independent web design and development practice. The site introduces the studio, presents its services and selected concept work, and gives prospective clients ways to get in touch.
 
-## Run locally
+## Features
 
-Use a Node.js version supported by Vite 8, then install dependencies and start the development server:
+- Responsive Home, About, Services, Projects, Process, Why Choose Us, Testimonials, FAQ, Contact, and Footer sections.
+- Data-driven project cards and case studies with responsive image galleries.
+- Optional interactive concept previews that retain each concept's visual identity.
+- Service links that can preselect the requested service in the contact form.
+- Contact form validation and a prefilled email draft. The site does not send or store enquiries.
+- WhatsApp and configured social links; unavailable social profiles remain non-clickable placeholders.
+- FAQ accordion, reduced-motion-aware animations, and a floating assistant with local responses.
+
+Project concepts are speculative demonstrations, not commissioned client work. Testimonials are sample placeholders and should be replaced with approved, genuine feedback before publication.
+
+## Tech stack
+
+- React 19 and JavaScript
+- Vite 8
+- CSS, with the Tailwind CSS Vite plugin
+- Framer Motion
+- Lucide React
+
+## Getting started
+
+Use a Node.js release supported by Vite 8. From the project directory, install dependencies and start the development server:
 
 ```sh
 npm install
 npm run dev
 ```
 
-Other useful commands:
+Available project checks and preview commands:
 
 ```sh
 npm run lint
@@ -19,24 +39,40 @@ npm run build
 npm run preview
 ```
 
-## Project previews
+The production build is written to `dist/`.
 
-Project details and preview content are maintained in `src/data/projects.js`. Each entry includes `id`, `slug`, `title`, `tagline`, `description`, `category`, `industry`, `projectType`, `technologies`, `domain`, `accentColor`, `thumbnail`, `gallery`, `liveDemoUrl`, `caseStudyUrl`, `problem`, `approach`, `solution`, `features`, `role`, `status`, `featured`, and `year`; case studies can also include an `objective`. Use `{ src, alt }` for `thumbnail` and each gallery entry so every image has descriptive alternative text. Vite public assets use root paths such as `/ProjectsImages/cover.png` (not `/public/ProjectsImages/cover.png`).
+## Project structure
 
-Add a project by copying an entry and changing its data. Use `null` for unknown domains, years, and unavailable live demo URLs; unavailable demos render as disabled buttons. The case study route is `/projects/<slug>` (the existing `/?case-study=<slug>` link remains supported), and `/?demo=<slug>` opens an interactive concept preview when one exists. Clearly label concept work as `Concept Demo`; do not present it as a commissioned client project.
+```text
+public/                 Static assets, favicon, robots.txt, and project images
+src/components/         Page sections and reusable UI components
+src/data/               Project, service, contact, and social-link data
+src/utils/              Shared utilities
+src/App.jsx             Page and project route selection
+src/App.css             Site and page styles
+```
 
-## Contact form
+### Adding a project
 
-The form collects a full name, email address, phone number, business name, website type, project budget, and project details, then opens a prefilled email draft. It does not send or store enquiries directly; there is no contact API configured. The contact email is maintained in `src/data/contact.js`.
+Add a project entry to `src/data/projects.js`. Provide a unique `id` and `slug`, project copy, technologies, and image objects with descriptive `alt` text. Put local images in `public/` and reference them from the site root, for example `/ProjectsImages/cover.png`—not `/public/ProjectsImages/cover.png`.
 
-## Social links
+Set `liveDemoUrl` to `null` when no real demo is available; the site will show a disabled demo action rather than an invented URL. Add a `demo` object only when an interactive concept preview exists. Case studies use `/projects/<slug>`. Clearly identify speculative work as `Concept Demo`.
 
-Platform URLs are maintained in `src/data/socialLinks.js`. Instagram links to the studio profile, and WhatsApp opens a conversation at `https://wa.me/919334294779`. Leave a platform's `url` as `null` until its real profile is ready; the social component will show a non-clickable “Coming Soon” state. Adding a real URL makes it an active external link automatically.
+## Contact and integrations
 
-## Pawan AI Assistant
+The contact form validates its fields and opens a prefilled email draft. Visitors must review and send the draft themselves; there is no contact backend configured. The contact email is maintained in `src/data/contact.js`.
 
-The floating assistant answers common questions locally and links visitors to WhatsApp and the contact form. To connect a backend, set `VITE_AI_ASSISTANT_ENDPOINT` to a server endpoint that accepts a JSON `POST` body containing `message` and `history`, and returns JSON with a non-empty `reply` string. The endpoint must handle any model credentials server-side; never put API keys in `VITE_` variables or frontend code.
+Social URLs are maintained in `src/data/socialLinks.js`. Only configure a URL when the corresponding profile is available; `null` displays a “Coming Soon” placeholder.
+
+The floating assistant works with local responses when no API endpoint is configured. To connect a backend, set `VITE_AI_ASSISTANT_ENDPOINT` to a server endpoint that accepts a JSON `POST` body containing `message` and `history`, and returns JSON with a non-empty `reply` string. Keep model credentials on the server—never put secrets in `VITE_` variables or frontend code.
 
 ## Deployment
 
-Run `npm run build` and publish the generated `dist/` directory to a static host. The site and project-preview links assume the app is hosted at the domain root. Hosting under a path prefix requires configuring Vite's `base` and adjusting the corresponding root-relative links.
+Build the site with `npm run build` and publish the generated `dist/` directory to a static host. The site and project-preview links assume the app is hosted at the domain root. Hosting under a path prefix requires configuring Vite's `base` and adjusting the corresponding root-relative links.
+
+## Developer
+
+Designed and developed by **Pawan Yadav** for **Pawan Digital Studio**.
+
+- WhatsApp: [+91 93342 94779](https://wa.me/919334294779)
+- Instagram: [@pawan.yadav_9](https://www.instagram.com/pawan.yadav_9/)
