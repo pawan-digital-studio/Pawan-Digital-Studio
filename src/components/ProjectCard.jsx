@@ -66,6 +66,17 @@ export function ProjectCard({ project, index }) {
             Case Study <MoveUpRight size={15} aria-hidden="true" />
           </a>
         )}
+        {project.githubUrl && (
+          <a
+            className="project-link project-link-secondary"
+            href={project.githubUrl}
+            aria-label={`View the ${project.title} GitHub repository`}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            GitHub Repository <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
+        )}
       </div>
     </Reveal>
   )

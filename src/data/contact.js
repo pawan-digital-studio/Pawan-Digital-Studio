@@ -1,3 +1,3 @@
 export const contactDetails = {
-  email: 'pawandeveloper.no.1@gmai.com',
+  email: 'pawandeveloper.no.1@gmail.com',
 }

@@ -37,7 +37,8 @@ export const projects = [
         alt: 'Urban Threads product catalogue',
       },
     ],
-    liveDemoUrl: null,
+    liveDemoUrl: 'https://urban-threads-demo.vercel.app/',
+    githubUrl: 'https://github.com/pawan-digital-studio/urban-threads-demo',
     caseStudyUrl: '/projects/urban-threads',
     problem:
       'Local fashion boutiques need a professional online presence to showcase their products.',
@@ -53,7 +54,7 @@ export const projects = [
       'WhatsApp enquiry',
       'About and contact sections',
     ],
-    role: 'Design and Frontend Development',
+    role: 'Independent concept by Pawan Digital Studio',
     status: 'Concept',
     featured: true,
     year: '2026',
