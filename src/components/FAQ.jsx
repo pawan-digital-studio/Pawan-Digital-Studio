@@ -1,11 +1,7 @@
 import { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, ChevronDown } from 'lucide-react'
-import { contactDetails } from '../data/contact.js'
-import { getSocialLink } from '../data/socialLinks.js'
 import { Reveal } from './Reveal.jsx'
-
-const whatsappUrl = getSocialLink('whatsapp')?.url
 
 const questions = [
   {
@@ -45,21 +41,7 @@ const questions = [
   },
   {
     question: 'How can I contact Pawan Digital Studio?',
-    answer: (
-      <>
-        Send a project enquiry through the <a href="#contact">contact form</a>,
-        email <a href={`mailto:${contactDetails.email}`}>{contactDetails.email}</a>
-        {whatsappUrl && (
-          <>
-            , or start a conversation on{' '}
-            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-              WhatsApp
-            </a>
-          </>
-        )}
-        .
-      </>
-    ),
+    answer: <>Send a project enquiry through the <a href="#contact">contact form</a>.</>,
   },
 ]
 

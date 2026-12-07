@@ -4,28 +4,49 @@ const metaContents = {
   'meta[property="og:description"]': 'description',
   'meta[name="twitter:title"]': 'title',
   'meta[name="twitter:description"]': 'description',
+  'meta[property="og:url"]': 'canonicalUrl',
+  'meta[name="robots"]': 'robots',
 }
 
-export function updatePageMetadata({ title, description }) {
+export function updatePageMetadata({
+  title,
+  description,
+  canonicalPath = window.location.pathname,
+  robots = 'index,follow',
+}) {
   const previousTitle = document.title
-  const previousContent = Object.keys(metaContents).map((selector) => {
+  const previousContent = new Map()
+  Object.keys(metaContents).forEach((selector) => {
     const element = document.head.querySelector(selector)
-    return element ? element.getAttribute('content') : null
+    if (element) previousContent.set(selector, element.getAttribute('content'))
   })
+
+  const canonicalElement = document.head.querySelector('link[rel="canonical"]')
+  const previousCanonical = canonicalElement?.getAttribute('href') ?? null
+  const canonicalUrl = new URL(canonicalPath, window.location.origin).href
 
   document.title = title
   Object.entries(metaContents).forEach(([selector, key]) => {
     const element = document.head.querySelector(selector)
-    element?.setAttribute('content', key === 'title' ? title : description)
+    if (!element) return
+    const content = {
+      title,
+      description,
+      canonicalUrl,
+      robots,
+    }[key]
+    element.setAttribute('content', content)
   })
+  canonicalElement?.setAttribute('href', canonicalUrl)
 
   return () => {
     document.title = previousTitle
-    Object.keys(metaContents).forEach((selector, index) => {
+    previousContent.forEach((content, selector) => {
       const element = document.head.querySelector(selector)
-      if (element && previousContent[index] !== null) {
-        element.setAttribute('content', previousContent[index])
-      }
+      element?.setAttribute('content', content)
     })
+    if (canonicalElement && previousCanonical !== null) {
+      canonicalElement.setAttribute('href', previousCanonical)
+    }
   }
 }

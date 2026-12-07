@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowUpRight, MoveUpRight } from 'lucide-react'
-import { updatePageMetadata } from '../utils/updatePageMetadata.js'
+import { trackProjectDemoClick } from '../utils/analytics.js'
 
 const currentYear = new Date().getFullYear()
 
@@ -38,13 +38,6 @@ export function ProjectCaseStudy({ project }) {
     }
   }, [selectedScreenshot])
 
-  useEffect(() => {
-    return updatePageMetadata({
-      title: `${project.title} · Case Study · Pawan Digital Studio`,
-      description: project.description,
-    })
-  }, [project.description, project.title])
-
   return (
     <div
       className={`case-study case-study-${project.slug}`}
@@ -65,7 +58,11 @@ export function ProjectCaseStudy({ project }) {
           <span>Pawan Digital Studio</span>
         </a>
         {project.liveDemoUrl ? (
-          <a className="case-study-header-link" href={project.liveDemoUrl}>
+          <a
+            className="case-study-header-link"
+            href={project.liveDemoUrl}
+            onClick={() => trackProjectDemoClick(project.slug)}
+          >
             View live demo <ArrowUpRight size={15} />
           </a>
         ) : (
@@ -85,7 +82,11 @@ export function ProjectCaseStudy({ project }) {
             <p className="case-study-tagline">{project.tagline}</p>
             <p>{project.description}</p>
             {project.liveDemoUrl ? (
-              <a className="case-study-demo" href={project.liveDemoUrl}>
+              <a
+                className="case-study-demo"
+                href={project.liveDemoUrl}
+                onClick={() => trackProjectDemoClick(project.slug)}
+              >
                 Live Demo <ArrowUpRight size={16} />
               </a>
             ) : (

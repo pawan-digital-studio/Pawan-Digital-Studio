@@ -1,5 +1,6 @@
 import { ArrowUpRight, MoveUpRight } from 'lucide-react'
 import { Reveal } from './Reveal.jsx'
+import { trackProjectDemoClick } from '../utils/analytics.js'
 
 export function ProjectCard({ project, index }) {
   return (
@@ -42,6 +43,7 @@ export function ProjectCard({ project, index }) {
             className="project-link project-link-primary"
             href={project.liveDemoUrl}
             aria-label={`Open ${project.title} live demo in a new tab`}
+            onClick={() => trackProjectDemoClick(project.slug)}
             rel="noopener noreferrer"
             target="_blank"
           >

@@ -1,0 +1,170 @@
+.auth-page-shell {
+  max-width: 1080px;
+  display: grid;
+  grid-template-columns: minmax(240px, 0.9fr) minmax(320px, 1.1fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 56px);
+  min-height: min(760px, calc(100vh - 180px));
+}
+
+.auth-page-shell .account-page-heading { max-width: 430px; }
+.auth-page-shell > * { min-width: 0; }
+.auth-page-shell .account-page-heading { width: 100%; }
+.auth-page-shell .account-page-heading h1 {
+  font-size: clamp(38px, 5vw, 64px);
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+}
+.auth-page-shell .account-page-heading > p:last-child { max-width: 360px; font-size: 15px; line-height: 1.75; }
+
+.auth-form-card,
+.auth-result-card {
+  min-width: 0;
+  max-width: 560px;
+  width: 100%;
+}
+
+.account-page .auth-form-card { border: 1px solid rgba(139, 151, 255, .22); border-radius: 12px; padding: clamp(24px, 4vw, 40px); background: linear-gradient(145deg, #131e31 0%, #111a29 58%, #17172e 100%); box-shadow: 0 24px 90px rgba(0, 0, 0, .2); }
+.auth-form-card .account-card-heading h2 { font-size: 24px; }
+.auth-form-card .account-field input { min-height: 48px; border-radius: 7px; font-size: 14px; }
+.auth-form-card .account-submit { min-height: 48px; border-radius: 7px; }
+
+.google-signin { margin: 20px 0; }
+.google-signin-unavailable { margin: 8px 0 0; color: rgba(224, 233, 247, .48); font-size: 10px; line-height: 1.5; text-align: center; }
+.google-signin-placeholder {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid rgba(218, 230, 249, .19);
+  border-radius: 6px;
+  background: rgba(8, 15, 26, .42);
+  color: rgba(224, 233, 247, .68);
+  font: inherit;
+  font-size: 12px;
+  cursor: not-allowed;
+}
+.google-signin-mark { color: #9ab8ff; font-size: 16px; font-weight: 700; }
+.google-signin-is-unavailable .google-signin-label { margin-top: 14px; }
+.google-signin.is-disabled { opacity: .55; pointer-events: none; }
+.google-signin-button { display: flex; width: 100%; min-height: 44px; justify-content: center; }
+.google-signin-button > div { max-width: 100%; }
+.google-signin-label { display: flex; align-items: center; gap: 12px; margin: 14px 0 0; color: rgba(224, 233, 247, .5); font-size: 10px; font-weight: 600; letter-spacing: .12em; }
+.google-signin-label::before, .google-signin-label::after { content: ''; height: 1px; flex: 1; background: rgba(218, 230, 249, .14); }
+.google-signin-label span { white-space: nowrap; }
+
+.auth-result-card {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+}
+
+.auth-result-card h2 {
+  margin: 0;
+  color: #f7f8fc;
+  font-size: 22px;
+  font-weight: 560;
+  letter-spacing: -0.04em;
+}
+
+.auth-result-card .account-card-copy {
+  margin: 0;
+}
+
+.auth-form-footer {
+  margin: 20px 0 0;
+  color: rgba(224, 233, 247, 0.66);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.auth-form-footer a {
+  color: #9ab8ff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-form-footer a:hover {
+  text-decoration: underline;
+}
+
+.auth-password-field > label {
+  color: rgba(240, 244, 251, 0.88);
+  font-size: 10px;
+  font-weight: 560;
+}
+
+.auth-password-control {
+  position: relative;
+  display: flex;
+}
+
+.auth-password-control input {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 44px 10px 12px;
+  border: 1px solid rgba(218, 230, 249, 0.19);
+  border-radius: 4px;
+  background: rgba(8, 15, 26, 0.5);
+  color: #f7f8fc;
+  font-size: 12px;
+}
+
+.auth-password-control input::placeholder {
+  color: rgba(190, 204, 225, 0.5);
+}
+
+.auth-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: rgba(224, 233, 247, 0.72);
+  cursor: pointer;
+}
+
+.auth-password-toggle:hover {
+  color: #9ab8ff;
+}
+
+html[data-theme="light"] .auth-result-card h2,
+html[data-theme="light"] .auth-password-field > label {
+  color: #172033;
+}
+
+html[data-theme="light"] .auth-form-footer {
+  color: #586477;
+}
+
+html[data-theme="light"] .auth-form-footer a {
+  color: #3158ad;
+}
+
+html[data-theme="light"] .auth-password-control input {
+  border-color: #d4dce8;
+  background: #fff;
+  color: #172033;
+}
+
+html[data-theme="light"] .auth-password-toggle {
+  color: #586477;
+}
+
+@media (max-width: 740px) {
+  .auth-page-shell { display: flex; flex-direction: column; align-items: stretch; min-height: auto; gap: 24px; }
+  .auth-page-shell .account-page-heading h1 { font-size: clamp(34px, 9vw, 48px); }
+  .auth-page-shell .account-page-heading > p:last-child { font-size: 13px; }
+  .auth-form-card { padding: 22px; }
+  .auth-result-card .account-submit {
+    width: 100%;
+  }
+}

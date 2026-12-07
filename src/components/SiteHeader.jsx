@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { useSession } from '../context/useSession.js'
+import { trackMainCtaClick } from '../utils/analytics.js'
 
 const links = [
   { href: '#services', label: 'Services' },
@@ -10,6 +12,11 @@ const links = [
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const { user } = useSession()
+  const currentPath = window.location.pathname.replace(/\/+$/, '')
+  const isAccountPage = currentPath === '/account' || currentPath === '/settings'
+  const isInteriorPage = currentPath !== ''
+  const userLabel = user ? 'Account settings' : 'Log in'
 
   function handleHeaderKeyDown(event) {
     if (event.key !== 'Escape' || !menuOpen) {
@@ -25,7 +32,7 @@ export function SiteHeader() {
       <div className="shell header-inner">
         <a
           className="brand"
-          href="#top"
+          href={isInteriorPage ? '/#top' : '#top'}
           aria-label="Pawan Digital Studio home"
           onClick={() => setMenuOpen(false)}
         >
@@ -53,14 +60,74 @@ export function SiteHeader() {
           aria-label="Main navigation"
         >
           {links.map((link) => (
-            <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>
+            <a
+              key={link.href}
+              href={isInteriorPage ? `/${link.href}` : link.href}
+              onClick={() => setMenuOpen(false)}
+            >
               {link.label}
             </a>
           ))}
           <a
-            className="nav-cta"
-            href="#contact"
+            aria-current={isAccountPage ? 'page' : undefined}
+            className="nav-account"
+            href="/account"
             onClick={() => setMenuOpen(false)}
+          >
+            {userLabel}
+          </a>
+          {!user && (
+            <a
+              aria-current={currentPath === '/signup' ? 'page' : undefined}
+              className="nav-signup"
+              href="/signup"
+              onClick={() => setMenuOpen(false)}
+            >
+              Sign up
+            </a>
+          )}
+          {user?.role === 'admin' && (
+            <>
+              <a
+                aria-current={currentPath === '/admin/enquiries' ? 'page' : undefined}
+                className="nav-account"
+                href="/admin/enquiries"
+                onClick={() => setMenuOpen(false)}
+              >
+                Admin enquiries
+              </a>
+              <a
+                aria-current={currentPath === '/admin/support' ? 'page' : undefined}
+                className="nav-account"
+                href="/admin/support"
+                onClick={() => setMenuOpen(false)}
+              >
+                Support inbox
+              </a>
+            </>
+          )}
+          {user?.role === 'owner' && (
+            <>
+              <a className="nav-account" href="/admin/enquiries" onClick={() => setMenuOpen(false)}>
+                Admin enquiries
+              </a>
+              <a className="nav-account" href="/admin/support" onClick={() => setMenuOpen(false)}>
+                Support inbox
+              </a>
+            </>
+          )}
+          {user?.role === 'customer' && (
+            <a className="nav-account" href="/chat" onClick={() => setMenuOpen(false)}>
+              Live chat
+            </a>
+          )}
+          <a
+            className="nav-cta"
+            href={isInteriorPage ? '/#contact' : '#contact'}
+            onClick={() => {
+              setMenuOpen(false)
+              trackMainCtaClick('header')
+            }}
           >
             Start a project <ArrowUpRight size={15} aria-hidden="true" />
           </a>

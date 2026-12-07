@@ -27,7 +27,25 @@
   --ink: #141a29;
   --body: #687184;
   --muted: #8d96a8;
+  --focus-color: #83a9ff;
   --line: #e1e4eb;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --navy: #f5f7fb;
+  --navy-soft: #ffffff;
+  --white: #172033;
+  --paper: #f5f7fb;
+  --ink: #172033;
+  --body: #586477;
+  --muted: #627087;
+  --focus-color: #385ca8;
+  --line: #dce2ed;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 * {
@@ -43,6 +61,13 @@ body {
   min-width: 320px;
   margin: 0;
   font-family: var(--font-sans);
+  background: #080b14;
+  color: #f7f8fc;
+}
+
+html[data-theme="light"] body {
+  background: #f5f7fb;
+  color: #172033;
 }
 
 button,
@@ -57,7 +82,7 @@ a:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--focus-color);
   outline-offset: 3px;
 }
 

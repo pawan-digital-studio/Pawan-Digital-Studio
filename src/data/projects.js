@@ -24,16 +24,16 @@ export const projects = [
     domain: null,
     accentColor: '#526b9d',
     thumbnail: {
-      src: '/ProjectsImages/urban-threads-cover.png',
+      src: '/ProjectsImages/urban-threads-cover.jpg',
       alt: 'Urban Threads concept storefront cover',
     },
     gallery: [
       {
-        src: '/ProjectsImages/urban-threads-home.png',
+        src: '/ProjectsImages/urban-threads-home.jpg',
         alt: 'Urban Threads storefront homepage',
       },
       {
-        src: '/ProjectsImages/urban-threads-products.png',
+        src: '/ProjectsImages/urban-threads-products.jpg',
         alt: 'Urban Threads product catalogue',
       },
     ],

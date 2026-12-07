@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowUpRight, MoveUpRight } from 'lucide-react'
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion'
 import { Reveal } from './Reveal.jsx'
+import { trackMainCtaClick } from '../utils/analytics.js'
 
 function HeroVisual() {
   const reduceMotion = useReducedMotion()
@@ -115,11 +116,15 @@ export function Hero() {
               digital <span>presence.</span>
             </h1>
             <p className="hero-lede">
-              Strategy, thoughtful design, and dependable development for
-              businesses ready to make their next move.
+              Strategy, thoughtful design, and dependable web development for
+              businesses in Bhopal and across India, ready to make their next move.
             </p>
             <div className="hero-actions">
-              <a className="button button-primary" href="#contact">
+              <a
+                className="button button-primary"
+                href="#contact"
+                onClick={() => trackMainCtaClick('hero')}
+              >
                 Start a project <ArrowUpRight size={17} />
               </a>
               <a className="button button-secondary" href="#work">

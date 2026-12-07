@@ -1,16 +1,7 @@
-import { useEffect } from 'react'
 import { ArrowUpRight } from 'lucide-react'
-import { updatePageMetadata } from '../utils/updatePageMetadata.js'
 
 export function ProjectDemo({ project }) {
   const { demo } = project
-
-  useEffect(() => {
-    return updatePageMetadata({
-      title: `${project.title} · Concept Preview · Pawan Digital Studio`,
-      description: `Concept demo for ${project.title}. ${project.description}`,
-    })
-  }, [project.description, project.title])
 
   return (
     <div
