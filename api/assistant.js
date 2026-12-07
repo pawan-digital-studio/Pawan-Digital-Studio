@@ -1,5 +1,69 @@
-import { projects } from '../src/data/projects.js'
-import { services } from '../src/data/services.js'
+const services = [
+  {
+    title: 'Business Website Development',
+    description: 'A considered, responsive website that communicates what you do and makes it easy for visitors to get in touch.',
+    deliverables: [
+      'Responsive page design',
+      'Service and business information',
+      'Contact and enquiry pathways',
+    ],
+  },
+  {
+    title: 'E-commerce & Product Catalogue',
+    description: 'A clear online home for your products, with considered catalogue layouts and simple product discovery.',
+    deliverables: [
+      'Product and collection layouts',
+      'Category-based browsing',
+      'Product enquiry or purchase pathways',
+    ],
+  },
+  {
+    title: 'Portfolio & Personal Website',
+    description: 'A distinctive way to introduce yourself, share selected work, and help the right people reach you.',
+    deliverables: [
+      'Personal or studio introduction',
+      'Selected work presentation',
+      'About and contact sections',
+    ],
+  },
+  {
+    title: 'Website Redesign & Maintenance',
+    description: 'Refresh an existing website and support its upkeep with considered updates, improvements, and fixes.',
+    deliverables: [
+      'Existing-site review',
+      'Visual and content refresh',
+      'Website updates and fixes',
+    ],
+  },
+]
+
+const projects = [
+  {
+    title: 'Urban Threads',
+    projectType: 'Concept Demo',
+    description: 'A modern e-commerce storefront concept designed for a fashion boutique.',
+    technologies: ['React', 'Vite', 'JavaScript', 'Tailwind CSS', 'Lucide React'],
+  },
+  {
+    title: 'Morrow House',
+    projectType: 'Concept Demo',
+    description: 'A warm, editorial storefront concept for a considered homeware collection.',
+    technologies: ['React', 'CSS', 'Vite'],
+  },
+  {
+    title: 'Field Notes',
+    projectType: 'Concept Demo',
+    description: 'A welcoming digital home for an independent neighborhood coffee roaster.',
+    technologies: ['React', 'CSS', 'Vite'],
+  },
+  {
+    title: 'Form & Found',
+    projectType: 'Concept Demo',
+    description: 'A confident, minimal portfolio concept that gives the work room to speak.',
+    technologies: ['React', 'CSS', 'Vite'],
+  },
+]
+
 
 const requestWindowMs = 10 * 60 * 1000
 const requestLimit = 12
