@@ -1,4 +1,6 @@
-const apiOrigin = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '')
+const apiOrigin = import.meta.env.DEV
+  ? (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '')
+  : ''
 const authUrl = (path) => `${apiOrigin}/api/auth${path}`
 const adminUrl = (path) => `${apiOrigin}/api/admin${path}`
 const supportUrl = (path) => `${apiOrigin}/api/support${path}`
