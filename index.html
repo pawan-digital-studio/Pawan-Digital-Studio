@@ -1,85 +1,80 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#101927" />
-    <meta
-      name="description"
-      content="Pawan Digital Studio designs and develops responsive business websites, e-commerce stores, and portfolios for businesses in Bhopal and across India."
-    />
-    <meta name="robots" content="index,follow" />
-    <script>
-      (() => {
-        const canonicalUrl = new URL(window.location.pathname, window.location.origin)
-        let canonical = document.head.querySelector('link[rel="canonical"]')
-        if (!canonical) {
-          canonical = document.createElement('link')
-          canonical.rel = 'canonical'
-          document.head.append(canonical)
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101927" />
+  <meta name="description"
+    content="Pawan Digital Studio designs and develops responsive business websites, e-commerce stores, and portfolios for businesses in Bhopal and across India." />
+  <meta name="robots" content="index,follow" />
+  <script>
+    (() => {
+      const canonicalUrl = new URL(window.location.pathname, window.location.origin)
+      let canonical = document.head.querySelector('link[rel="canonical"]')
+      if (!canonical) {
+        canonical = document.createElement('link')
+        canonical.rel = 'canonical'
+        document.head.append(canonical)
+      }
+      canonical.href = canonicalUrl.href
+
+      function setMetaContent(selector, attribute, value, content) {
+        let element = document.head.querySelector(selector)
+        if (!element) {
+          element = document.createElement('meta')
+          element.setAttribute(attribute, value)
+          document.head.append(element)
         }
-        canonical.href = canonicalUrl.href
+        element.content = content
+      }
 
-        function setMetaContent(selector, attribute, value, content) {
-          let element = document.head.querySelector(selector)
-          if (!element) {
-            element = document.createElement('meta')
-            element.setAttribute(attribute, value)
-            document.head.append(element)
-          }
-          element.content = content
-        }
+      setMetaContent('meta[property="og:url"]', 'property', 'og:url', canonicalUrl.href)
+      const socialImageUrl = new URL('/Document_Photo1.png', window.location.origin).href
+      setMetaContent('meta[property="og:image"]', 'property', 'og:image', socialImageUrl)
+      setMetaContent(
+        'meta[property="og:image:alt"]',
+        'property',
+        'og:image:alt',
+        'Pawan Yadav, founder of Pawan Digital Studio',
+      )
+      setMetaContent('meta[name="twitter:image"]', 'name', 'twitter:image', socialImageUrl)
 
-        setMetaContent('meta[property="og:url"]', 'property', 'og:url', canonicalUrl.href)
-        const socialImageUrl = new URL('/Document_Photo1.png', window.location.origin).href
-        setMetaContent('meta[property="og:image"]', 'property', 'og:image', socialImageUrl)
-        setMetaContent(
-          'meta[property="og:image:alt"]',
-          'property',
-          'og:image:alt',
-          'Pawan Yadav, founder of Pawan Digital Studio',
-        )
-        setMetaContent('meta[name="twitter:image"]', 'name', 'twitter:image', socialImageUrl)
+      const key = 'pds-theme-preference'
+      const supported = ['light', 'dark', 'system']
+      let preference = 'system'
+      try {
+        const savedPreference = localStorage.getItem(key)
+        if (supported.includes(savedPreference)) preference = savedPreference
+      } catch {
+        preference = 'system'
+      }
 
-        const key = 'pds-theme-preference'
-        const supported = ['light', 'dark', 'system']
-        let preference = 'system'
-        try {
-          const savedPreference = localStorage.getItem(key)
-          if (supported.includes(savedPreference)) preference = savedPreference
-        } catch {
-          preference = 'system'
-        }
-
-        const darkPreference = window.matchMedia('(prefers-color-scheme: dark)').matches
-        const theme = preference === 'system'
-          ? darkPreference ? 'dark' : 'light'
-          : preference
-        document.documentElement.dataset.themePreference = preference
-        document.documentElement.dataset.theme = theme
-        document.documentElement.style.colorScheme = theme
-      })()
-    </script>
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Pawan Digital Studio" />
-    <meta property="og:locale" content="en_IN" />
-    <meta property="og:title" content="Web Design &amp; Development in Bhopal, India | Pawan Digital Studio" />
-    <meta
-      property="og:description"
-      content="Thoughtful, responsive business websites, e-commerce stores, and portfolios for businesses in Bhopal and across India."
-    />
-    <link rel="canonical" href="__PDS_SITE_ORIGIN__/" />
-    <meta property="og:url" content="__PDS_SITE_ORIGIN__/" />
-    <meta property="og:image" content="__PDS_SITE_ORIGIN__/Document_Photo1.png" />
-    <meta property="og:image:alt" content="Pawan Yadav, founder of Pawan Digital Studio" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Web Design &amp; Development in Bhopal, India | Pawan Digital Studio" />
-    <meta
-      name="twitter:description"
-      content="Thoughtful, responsive business websites, e-commerce stores, and portfolios for businesses in Bhopal and across India."
-    />
-    <meta name="twitter:image" content="__PDS_SITE_ORIGIN__/Document_Photo1.png" />
-    <script type="application/ld+json">
+      const darkPreference = window.matchMedia('(prefers-color-scheme: dark)').matches
+      const theme = preference === 'system'
+        ? darkPreference ? 'dark' : 'light'
+        : preference
+      document.documentElement.dataset.themePreference = preference
+      document.documentElement.dataset.theme = theme
+      document.documentElement.style.colorScheme = theme
+    })()
+  </script>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Pawan Digital Studio" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:title" content="Web Design &amp; Development in Bhopal, India | Pawan Digital Studio" />
+  <meta property="og:description"
+    content="Thoughtful, responsive business websites, e-commerce stores, and portfolios for businesses in Bhopal and across India." />
+  <link rel="canonical" href="__PDS_SITE_ORIGIN__/" />
+  <meta property="og:url" content="__PDS_SITE_ORIGIN__/" />
+  <meta property="og:image" content="__PDS_SITE_ORIGIN__/Document_Photo1.png" />
+  <meta property="og:image:alt" content="Pawan Yadav, founder of Pawan Digital Studio" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Web Design &amp; Development in Bhopal, India | Pawan Digital Studio" />
+  <meta name="twitter:description"
+    content="Thoughtful, responsive business websites, e-commerce stores, and portfolios for businesses in Bhopal and across India." />
+  <meta name="twitter:image" content="__PDS_SITE_ORIGIN__/Document_Photo1.png" />
+  <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "ProfessionalService",
@@ -128,12 +123,16 @@
         }
       }
     </script>
-    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Web Design &amp; Development in Bhopal, India | Pawan Digital Studio</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Web Design &amp; Development in Bhopal, India | Pawan Digital Studio</title>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
 </html>

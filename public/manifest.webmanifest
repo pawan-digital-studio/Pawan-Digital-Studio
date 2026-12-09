@@ -1,0 +1,26 @@
+{
+    "id": "/",
+    "name": "Pawan Digital Studio",
+    "short_name": "Pawan Studio",
+    "description": "Professional website design and development by Pawan Digital Studio.",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#101927",
+    "theme_color": "#101927",
+    "icons": [
+        {
+            "src": "/pwa-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/pwa-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        }
+    ]
+}
